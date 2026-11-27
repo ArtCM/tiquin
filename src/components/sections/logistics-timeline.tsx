@@ -62,7 +62,7 @@ export function LogisticsTimeline() {
         return (
           <li
             key={step.title}
-            className="relative grid grid-cols-[3.5rem_1fr] gap-5 pb-10 last:pb-0 lg:grid-cols-[1fr_3.5rem_1fr] lg:gap-8"
+            className="group/step relative grid grid-cols-[3.5rem_1fr] gap-5 pb-10 last:pb-0 lg:grid-cols-[1fr_3.5rem_1fr] lg:gap-8"
           >
             {!isLast && (
               <span
@@ -81,7 +81,7 @@ export function LogisticsTimeline() {
               className={cn(
                 "font-heading relative z-10 col-start-1 row-start-1 flex size-14 items-center justify-center rounded-full text-lg font-extrabold transition-all duration-500 lg:col-start-2",
                 isOn
-                  ? "bg-amarelo text-grafite scale-100 shadow-lg shadow-amarelo/40"
+                  ? "bg-amarelo text-grafite scale-100 shadow-lg shadow-amarelo/40 group-hover/step:scale-110"
                   : "bg-creme text-grafite/30 ring-grafite/10 scale-75 ring-2"
               )}
             >
@@ -90,7 +90,13 @@ export function LogisticsTimeline() {
             <div
               className={cn(
                 "bg-card col-start-2 row-start-1 rounded-[2rem] p-6 ring-1 ring-grafite/5 transition-all duration-700 ease-out sm:p-8",
-                right ? "lg:col-start-3" : "lg:col-start-1 lg:text-right",
+                // Hover: card "salta" da tela — sobe, borda amarela e um traçado amarelo deslocado por trás
+                "hover:ring-amarelo hover:-translate-y-1.5 hover:duration-300 motion-reduce:hover:translate-y-0 motion-reduce:hover:translate-x-0",
+                right
+                  ? // cards da direita: traçado para a direita, card sobe para a esquerda
+                    "hover:-translate-x-1 hover:shadow-[8px_8px_0_0_var(--color-amarelo)] lg:col-start-3"
+                  : // cards da esquerda (no celular também ficam à direita da linha)
+                    "hover:-translate-x-1 hover:shadow-[8px_8px_0_0_var(--color-amarelo)] lg:col-start-1 lg:hover:translate-x-1 lg:hover:shadow-[-8px_8px_0_0_var(--color-amarelo)]",
                 isOn ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
               )}
             >

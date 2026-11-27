@@ -52,6 +52,19 @@ export const stats: Stat[] = [
 const unsplash = (id: string) => `https://images.unsplash.com/photo-${id}`;
 
 export const images = {
+  // Fotos reais das lojas (em /public)
+  foto1: "/1.jpg",
+  foto2: "/2.jpg",
+  foto3: "/3.jpg",
+  foto4: "/4.jpg",
+  foto5: "/5.jpg",
+  foto6: "/6.jpg",
+  foto7: "/7.jpg",
+  foto8: "/8.jpg",
+  foto9: "/9.jpg",
+  foto10: "/10.jpg",
+  foto11: "/11.jpg",
+
   aisle: unsplash("1604719312566-8912e9227c6a"),
   aisleBright: unsplash("1578916171728-46686eac8d58"),
   shelves: unsplash("1534723452862-4c874018d66d"),

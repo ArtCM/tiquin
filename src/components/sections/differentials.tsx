@@ -56,17 +56,17 @@ export function Differentials() {
           />
           <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {items.map(({ icon: Icon, title, text }, i) => (
-              <Reveal
-                as="li"
-                key={title}
-                delay={i * 80}
-                className="group hover:bg-amarelo hover:text-grafite rounded-[2rem] bg-white/5 p-7 ring-1 ring-white/10 transition-colors duration-300"
-              >
-                <span className="bg-amarelo text-grafite group-hover:bg-grafite group-hover:text-amarelo flex size-14 items-center justify-center rounded-full transition-colors">
-                  <Icon className="size-6" />
-                </span>
-                <h3 className="mt-6 text-xl font-bold">{title}</h3>
-                <p className="text-creme/70 group-hover:text-grafite/80 mt-2 leading-relaxed">{text}</p>
+              // O Reveal cuida só da entrada; o hover fica no card interno (para a transição funcionar)
+              <Reveal as="li" key={title} delay={i * 80} className="flex">
+                <div className="group hover:bg-amarelo hover:text-grafite flex-1 rounded-[2rem] bg-white/5 p-7 ring-1 ring-white/10 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl hover:shadow-amarelo/20 hover:ring-amarelo motion-reduce:hover:translate-y-0">
+                  <span className="bg-amarelo text-grafite group-hover:bg-grafite group-hover:text-amarelo flex size-14 items-center justify-center rounded-full transition-all duration-300 group-hover:scale-110">
+                    <Icon className="size-6" />
+                  </span>
+                  <h3 className="mt-6 text-xl font-bold">{title}</h3>
+                  <p className="text-creme/70 group-hover:text-grafite/80 mt-2 leading-relaxed transition-colors duration-300">
+                    {text}
+                  </p>
+                </div>
               </Reveal>
             ))}
           </ul>

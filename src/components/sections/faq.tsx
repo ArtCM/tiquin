@@ -2,12 +2,14 @@
 
 import { Plus } from "lucide-react";
 import Link from "next/link";
+import { FaWhatsapp } from "react-icons/fa";
 
+import { CircleImage } from "@/components/brand/circle-image";
 import { Tag } from "@/components/brand/tag";
 import { ctaVariants } from "@/components/layout/cta-styles";
 import { Reveal } from "@/components/motion/reveal";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { whatsappLink } from "@/config/site";
+import { images, whatsappLink } from "@/config/site";
 
 const faqs = [
   {
@@ -60,6 +62,37 @@ export function Faq() {
             <Link href="/contato" className={ctaVariants({ variant: "outline" })}>
               Fale com a gente
             </Link>
+          </div>
+
+          {/* Ilustração: foto em círculo + "queijo" com "?" (referência ao Q do logo) + balão de conversa.
+              Só no desktop, onde sobra espaço ao lado das perguntas. */}
+          <div aria-hidden className="relative mt-12 hidden h-72 w-full max-w-sm lg:block">
+            <CircleImage
+              src={images.foto11}
+              alt=""
+              sizes="15rem"
+              className="absolute top-0 left-0 w-60"
+              imageClassName="object-[50%_45%]"
+            />
+
+            <div className="bg-amarelo animate-float absolute top-4 right-2 flex size-32 items-center justify-center rounded-full shadow-xl shadow-amarelo/30">
+              <span className="absolute top-5 left-6 size-4 rounded-full bg-[#f08c10]" />
+              <span className="absolute right-6 bottom-7 size-6 rounded-full bg-[#f08c10]" />
+              <span className="absolute top-9 right-8 size-2.5 rounded-full bg-[#f08c10]" />
+              <span className="font-heading text-grafite relative text-7xl leading-none font-extrabold">?</span>
+            </div>
+
+            <div className="bg-card absolute right-0 bottom-2 flex items-center gap-3 rounded-2xl rounded-bl-sm py-3 pr-5 pl-3 shadow-xl ring-1 shadow-grafite/10 ring-grafite/5">
+              <span className="flex size-9 items-center justify-center rounded-full bg-[#25d366] text-white">
+                <FaWhatsapp className="size-5" />
+              </span>
+              <span className="text-sm leading-tight">
+                <span className="block font-extrabold">Respondemos rápido</span>
+                <span className="text-muted-foreground">é só chamar no WhatsApp</span>
+              </span>
+            </div>
+
+            <span className="bg-grafite absolute top-1 left-56 size-4 rounded-full" />
           </div>
         </Reveal>
 

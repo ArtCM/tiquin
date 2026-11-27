@@ -43,7 +43,6 @@ export default function HomePage() {
   return (
     <>
       <PageHero
-        size="lg"
         tag="Mini mercado autônomo 24h"
         title={
           <>
@@ -51,8 +50,8 @@ export default function HomePage() {
           </>
         }
         description="Instalamos e operamos um mini mercado completo dentro do seu condomínio, sem nenhum custo. Comodidade, conforto e bem-estar a poucos passos de casa."
-        image={images.aisle}
-        imageAlt="Corredor de mini mercado com geladeiras e prateleiras abastecidas"
+        image={images.foto1}
+        imageAlt="Mini mercado Tiquin instalado em condomínio"
         footer={<Stats />}
       >
         <Link href="/contato" className={ctaVariants({ size: "lg" })}>
@@ -84,14 +83,16 @@ export default function HomePage() {
                 Cada condomínio tem suas preferências — e o mix de produtos se adapta a elas para
                 entregar uma <strong className="text-grafite">experiência diferenciada</strong>.
               </p>
-              <ul className="mt-8 flex flex-wrap gap-2">
+              {/* 2 tags por linha, todas com a mesma largura */}
+              <ul className="mt-8 grid max-w-sm grid-cols-2 gap-2">
                 {segments.map(({ icon: Icon, label }) => (
                   <li
                     key={label}
-                    className="bg-card flex items-center gap-2 rounded-full py-2 pr-5 pl-2 font-semibold ring-1 ring-grafite/5"
+                    // Hover: inverte as cores (card amarelo, texto branco; bolinha branca com ícone preto)
+                    className="group/seg bg-card hover:bg-amarelo flex cursor-default items-center gap-2 rounded-full py-1.5 pr-4 pl-1.5 text-sm font-semibold ring-1 ring-grafite/5 transition-colors duration-300 hover:text-white hover:ring-amarelo"
                   >
-                    <span className="bg-amarelo flex size-8 items-center justify-center rounded-full">
-                      <Icon className="size-4" />
+                    <span className="bg-amarelo flex size-7 items-center justify-center rounded-full transition-colors duration-300 group-hover/seg:bg-white">
+                      <Icon className="text-grafite size-3.5" />
                     </span>
                     {label}
                   </li>
@@ -102,18 +103,18 @@ export default function HomePage() {
 
           <Reveal delay={100} className="relative mx-auto aspect-square w-full max-w-xl">
             <CircleImage
-              src={images.fridges}
-              alt="Geladeiras com bebidas em mini mercado"
+              src={images.foto2}
+              alt="Interior de mini mercado Tiquin"
               className="absolute top-0 left-0 w-[58%]"
             />
             <CircleImage
-              src={images.shelves}
-              alt="Prateleiras com produtos de mercearia"
+              src={images.foto3}
+              alt="Produtos organizados nas prateleiras"
               className="absolute top-[22%] right-0 w-[46%]"
             />
             <CircleImage
-              src={images.wine}
-              alt="Garrafas de vinho"
+              src={images.foto4}
+              alt="Detalhe da loja Tiquin"
               className="absolute bottom-0 left-[16%] w-[44%]"
             />
             <span className="bg-amarelo animate-float absolute right-[14%] bottom-[8%] size-16 rounded-full" />
@@ -133,14 +134,15 @@ export default function HomePage() {
           }
           description="Mais do que um mercado: um serviço que melhora o dia a dia de quem mora e valoriza o patrimônio de todos."
         />
-        <div className="mt-14 grid gap-4 lg:grid-cols-3 lg:grid-rows-2">
-          <Reveal className="relative min-h-80 overflow-hidden rounded-[2.5rem] lg:row-span-2">
+        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:grid-rows-2">
+          <Reveal className="relative min-h-80 overflow-hidden rounded-[2.5rem] sm:col-span-2 lg:col-span-1 lg:row-span-2">
             <Image
-              src={images.livingRoom}
-              alt="Apartamento confortável"
+              src={images.foto5}
+              alt="Entrada de madeira do mini mercado no condomínio"
               fill
-              sizes="(min-width: 1024px) 33vw, 100vw"
-              className="object-cover"
+              // zoom de 150% → pede uma versão 1,5× maior
+              sizes="(min-width: 1024px) 50vw, 150vw"
+              className="origin-[58%_55%] scale-150 object-cover object-[58%_55%]"
             />
             <div className="from-grafite/90 absolute inset-0 bg-linear-to-t to-transparent" />
             <p className="font-heading text-creme absolute inset-x-0 bottom-0 p-8 text-3xl leading-tight font-extrabold">
@@ -148,18 +150,17 @@ export default function HomePage() {
             </p>
           </Reveal>
           {reasons.map((reason, i) => (
-            <Reveal
-              key={reason.title}
-              delay={i * 90}
-              className="bg-card group hover:bg-grafite hover:text-creme flex flex-col rounded-[2.5rem] p-8 ring-1 ring-grafite/5 transition-colors duration-300"
-            >
-              <span className="bg-amarelo font-heading flex size-12 items-center justify-center rounded-full text-lg font-extrabold">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3 className="mt-8 text-2xl font-extrabold">{reason.title}</h3>
-              <p className="text-muted-foreground group-hover:text-creme/70 mt-2 leading-relaxed">
-                {reason.text}
-              </p>
+            // O Reveal cuida só da entrada; o hover fica no card interno (para a transição funcionar)
+            <Reveal key={reason.title} delay={i * 90} className="flex">
+              <div className="bg-card group hover:bg-grafite hover:text-creme flex flex-1 flex-col rounded-[2.5rem] p-8 ring-1 ring-grafite/5 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl hover:shadow-grafite/20 motion-reduce:hover:translate-y-0">
+                <span className="bg-amarelo font-heading flex size-12 items-center justify-center rounded-full text-lg font-extrabold transition-transform duration-300 group-hover:scale-110">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-8 text-2xl font-extrabold">{reason.title}</h3>
+                <p className="text-muted-foreground group-hover:text-creme/70 mt-2 leading-relaxed transition-colors duration-300">
+                  {reason.text}
+                </p>
+              </div>
             </Reveal>
           ))}
         </div>
@@ -171,7 +172,9 @@ export default function HomePage() {
       {/* 5 — Perguntas frequentes */}
       <Faq />
 
+      {/* menos espaço acima: o FAQ já tem bastante espaço embaixo */}
       <CtaBanner
+        className="pt-4 sm:pt-6"
         title="Solicite o seu projeto sem custo"
         description="Conte um pouco sobre o seu condomínio e nossa equipe prepara um projeto personalizado, sem compromisso."
       >

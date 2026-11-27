@@ -1,12 +1,12 @@
-import { ArrowRight, CreditCard, DoorOpen, ScanLine, ShoppingBasket } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CreditCard, DoorOpen, ScanLine, ShoppingBasket } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FaWhatsapp } from "react-icons/fa";
 
 import { ctaVariants } from "@/components/layout/cta-styles";
-import { Reveal } from "@/components/motion/reveal";
 import { CtaBanner } from "@/components/sections/cta-banner";
 import { Differentials } from "@/components/sections/differentials";
+import { HeroCards } from "@/components/sections/hero-cards";
 import { LogisticsTimeline } from "@/components/sections/logistics-timeline";
 import { PageHero } from "@/components/sections/page-hero";
 import { Section, SectionHeading } from "@/components/sections/section-heading";
@@ -36,29 +36,24 @@ export default function ComoFuncionaPage() {
           </>
         }
         description="O condomínio cede o espaço e a Tiquin cuida de todo o resto. O morador desce, escolhe, paga no totem e volta para casa — a qualquer hora."
-        image={images.fridges}
-        imageAlt="Geladeiras iluminadas de um mini mercado"
-        footer={
-          <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            {flow.map(({ icon: Icon, title, text }, i) => (
-              <Reveal
-                as="li"
-                key={title}
-                delay={i * 100}
-                className="flex items-center gap-4 rounded-[1.75rem] bg-white/10 p-4 ring-1 ring-white/15 backdrop-blur-md sm:p-5"
-              >
-                <span className="bg-amarelo text-grafite flex size-12 shrink-0 items-center justify-center rounded-full">
-                  <Icon className="size-5" />
-                </span>
-                <span>
-                  <span className="block font-bold">{title}</span>
-                  <span className="text-creme/70 block text-sm">{text}</span>
-                </span>
-              </Reveal>
-            ))}
-          </ul>
-        }
-      />
+        image={images.foto6}
+        imageAlt="Mini mercado Tiquin por dentro"
+        footer={<HeroCards label="Sua compra em 4 passos" items={flow} steps />}
+      >
+        <Link href="/contato" className={ctaVariants({ size: "lg" })}>
+          Solicite seu projeto sem custo
+          <ArrowUpRight className="transition-transform group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" />
+        </Link>
+        <a
+          href={whatsappLink()}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={ctaVariants({ variant: "glass", size: "lg" })}
+        >
+          <FaWhatsapp />
+          Falar no WhatsApp
+        </a>
+      </PageHero>
 
       <Section>
         <SectionHeading

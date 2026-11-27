@@ -8,13 +8,16 @@ export function CtaBanner({
   title,
   description,
   children,
+  className,
 }: {
   title: React.ReactNode;
   description: React.ReactNode;
   children: React.ReactNode;
+  /** classes extras da seção (ex.: diminuir o espaço acima) */
+  className?: string;
 }) {
   return (
-    <Section>
+    <Section className={className}>
       <Reveal className="bg-amarelo text-grafite relative overflow-hidden rounded-[2.5rem] px-6 py-14 sm:px-14 sm:py-20">
         <CheeseHoles color="bg-amarelo-dark/50" />
         <div className="relative flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">

@@ -8,6 +8,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { FaWhatsapp } from "react-icons/fa";
 
 import { CheeseHoles } from "@/components/brand/cheese-holes";
@@ -49,6 +50,7 @@ export default function VantagensPage() {
   return (
     <>
       <PageHero
+        size="compact"
         tag="Vantagens para o condomínio"
         title={
           <>
@@ -56,13 +58,16 @@ export default function VantagensPage() {
           </>
         }
         description="Seu condomínio ganha um serviço valorizado pelos moradores sem investir nada, sem contratar ninguém e sem assumir riscos."
-        image={images.building}
-        imageAlt="Fachada de prédio residencial"
+        image={images.foto7}
+        imageAlt="Mini mercado Tiquin em condomínio"
       >
         <ProjectCtaLink segment="condominio" className={ctaVariants({ size: "lg" })}>
           Solicite seu projeto sem custo
-          <ArrowUpRight />
+          <ArrowUpRight className="transition-transform group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" />
         </ProjectCtaLink>
+        <Link href="/como-funciona" className={ctaVariants({ variant: "glass", size: "lg" })}>
+          Veja como funciona
+        </Link>
       </PageHero>
 
       {/* Lista de vantagens */}
@@ -76,16 +81,15 @@ export default function VantagensPage() {
           />
           <ul className="grid gap-3 sm:grid-cols-2">
             {advantages.map((item, i) => (
-              <Reveal
-                as="li"
-                key={item}
-                delay={i * 60}
-                className="bg-card flex items-start gap-4 rounded-[1.75rem] p-5 ring-1 ring-grafite/5"
-              >
-                <span className="bg-amarelo flex size-9 shrink-0 items-center justify-center rounded-full">
-                  <Check className="size-4" strokeWidth={3} />
-                </span>
-                <span className="pt-1.5 font-semibold">{item}</span>
+              // O Reveal cuida só da entrada; o hover fica no card interno (para as transições não brigarem)
+              <Reveal as="li" key={item} delay={i * 60} className="flex">
+                {/* Hover: o card é preenchido de amarelo da esquerda para a direita; bolinha do ✓ fica branca */}
+                <div className="group/adv bg-card relative isolate flex flex-1 items-start gap-4 overflow-hidden rounded-[1.75rem] p-5 ring-1 ring-grafite/5 before:absolute before:inset-0 before:-z-10 before:origin-left before:scale-x-0 before:bg-amarelo before:transition-transform before:duration-500 before:ease-out hover:before:scale-x-100">
+                  <span className="bg-amarelo flex size-9 shrink-0 items-center justify-center rounded-full transition-colors duration-300 group-hover/adv:bg-white">
+                    <Check className="size-4" strokeWidth={3} />
+                  </span>
+                  <span className="pt-1.5 font-semibold">{item}</span>
+                </div>
               </Reveal>
             ))}
           </ul>
@@ -117,7 +121,13 @@ export default function VantagensPage() {
       <Section className="pt-0 sm:pt-0">
         <div className="grid items-center gap-14 lg:grid-cols-2">
           <Reveal className="relative mx-auto w-full max-w-md">
-            <CircleImage src={images.aisleBright} alt="Loja bem iluminada e monitorada" />
+            <CircleImage
+              src={images.foto8}
+              alt="Chocolates organizados na prateleira"
+              imageClassName="origin-[45%_52%] scale-160 object-[45%_52%]"
+              // zoom de 160% → pede uma versão maior da foto para não perder nitidez
+              sizes="(min-width: 1024px) 45rem, 160vw"
+            />
             <div className="bg-amarelo absolute -right-2 bottom-6 flex items-center gap-3 rounded-full py-3 pr-6 pl-3 shadow-xl sm:-right-8">
               <span className="bg-grafite text-amarelo flex size-11 items-center justify-center rounded-full">
                 <BadgeCheck className="size-6" />
@@ -138,15 +148,16 @@ export default function VantagensPage() {
             />
             <ul className="mt-10 grid gap-3 sm:grid-cols-2">
               {security.map(({ icon: Icon, title, text }, i) => (
-                <Reveal
-                  as="li"
-                  key={title}
-                  delay={i * 80}
-                  className="bg-card rounded-[1.75rem] p-5 ring-1 ring-grafite/5"
-                >
-                  <Icon className="text-amarelo-dark size-6" />
-                  <h3 className="mt-3 font-extrabold">{title}</h3>
-                  <p className="text-muted-foreground mt-1 text-sm leading-relaxed">{text}</p>
+                // Mesmo efeito dos cards de vantagens: preenchimento amarelo da esquerda para a direita
+                <Reveal as="li" key={title} delay={i * 80} className="flex">
+                  <div className="group/sec bg-card relative isolate flex-1 overflow-hidden rounded-[1.75rem] p-5 ring-1 ring-grafite/5 before:absolute before:inset-0 before:-z-10 before:origin-left before:scale-x-0 before:bg-amarelo before:transition-transform before:duration-500 before:ease-out hover:before:scale-x-100">
+                    {/* ícone e texto escurecem no hover para não sumirem no amarelo */}
+                    <Icon className="text-amarelo-dark group-hover/sec:text-grafite size-6 transition-colors duration-300" />
+                    <h3 className="mt-3 font-extrabold">{title}</h3>
+                    <p className="text-muted-foreground group-hover/sec:text-grafite/80 mt-1 text-sm leading-relaxed transition-colors duration-300">
+                      {text}
+                    </p>
+                  </div>
                 </Reveal>
               ))}
             </ul>

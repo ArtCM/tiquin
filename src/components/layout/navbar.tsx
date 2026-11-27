@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowUpRight, Menu } from "lucide-react";
+import { Menu } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -29,28 +30,34 @@ export function Navbar() {
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-[calc(env(safe-area-inset-top,0px)+0.75rem)]">
+    <header className="animate-nav-in fixed inset-x-0 top-0 z-50 px-4 pt-[calc(env(safe-area-inset-top,0px)+0.75rem)]">
       <nav
         aria-label="Principal"
         className={cn(
-          "mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 rounded-full pr-2 pl-6 ring-1 ring-grafite/5 transition-all duration-300",
-          scrolled ? "bg-creme/90 shadow-lg shadow-grafite/10 backdrop-blur-md" : "bg-creme/95"
+          // px-6 igual dos dois lados: logo ↔ borda = botão ↔ borda
+          "mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 rounded-full px-6 ring-1 ring-creme/10 transition-all duration-300",
+          // No topo: preto sólido. Ao rolar: preto translúcido com desfoque (efeito vidro)
+          scrolled ? "bg-grafite/70 shadow-lg shadow-grafite/30 backdrop-blur-xl" : "bg-grafite"
         )}
       >
         <Link href="/" aria-label="Tiquin Market — início" className="shrink-0">
-          <Logo priority className="h-9" />
+          <Logo tone="light" hideSlogan priority className="h-9" />
         </Link>
 
         <ul className="hidden items-center gap-1 lg:flex">
-          {navLinks.map((link) => (
-            <li key={link.href}>
+          {navLinks.map((link, i) => (
+            <li
+              key={link.href}
+              className="animate-nav-item-in"
+              style={{ animationDelay: `${350 + i * 70}ms` }}
+            >
               <Link
                 href={link.href}
                 className={cn(
                   "rounded-full px-4 py-2 text-sm font-semibold transition-colors",
                   isActive(link.href)
-                    ? "bg-grafite text-creme"
-                    : "text-grafite/75 hover:bg-grafite/5 hover:text-grafite"
+                    ? "bg-creme/15 text-creme"
+                    : "text-creme/75 hover:bg-creme/10 hover:text-creme"
                 )}
               >
                 {link.label}
@@ -59,15 +66,20 @@ export function Navbar() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-2">
-          <Link href="/contato" className={cn(ctaVariants({ size: "sm" }), "hidden sm:inline-flex")}>
-            Solicite seu projeto
-            <ArrowUpRight className="transition-transform group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" />
-          </Link>
+        <div className="animate-nav-item-in flex items-center gap-2" style={{ animationDelay: "700ms" }}>
+          <a
+            href={whatsappLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(ctaVariants({ size: "sm" }), "hidden sm:inline-flex")}
+          >
+            <FaWhatsapp className="size-4" />
+            Falar no WhatsApp
+          </a>
 
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger
-              className="bg-grafite text-creme flex size-12 items-center justify-center rounded-full lg:hidden"
+              className="bg-creme/10 text-creme hover:bg-creme/15 flex size-11 items-center justify-center rounded-full transition-colors lg:hidden"
               aria-label="Abrir menu"
             >
               <Menu className="size-5" />
@@ -93,7 +105,11 @@ export function Navbar() {
                 ))}
               </ul>
               <div className="mt-auto flex flex-col gap-3">
-                <Link href="/contato" onClick={() => setOpen(false)} className={ctaVariants({ size: "lg" })}>
+                <Link
+                  href="/contato"
+                  onClick={() => setOpen(false)}
+                  className={ctaVariants({ size: "lg" })}
+                >
                   Solicite seu projeto sem custo
                 </Link>
                 <a

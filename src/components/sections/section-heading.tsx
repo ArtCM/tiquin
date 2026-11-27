@@ -28,7 +28,7 @@ export function SectionHeading({
       <Tag tone={tone === "dark" ? "glass" : "light"}>{tag}</Tag>
       <h2
         className={cn(
-          "mt-5 text-4xl leading-[1] font-extrabold text-balance uppercase sm:text-5xl lg:text-6xl",
+          "mt-5 text-4xl leading-[1] font-extrabold text-balance uppercase sm:text-5xl xl:text-6xl",
           tone === "dark" ? "text-creme" : "text-grafite"
         )}
       >

@@ -166,7 +166,7 @@ export function ContactForm() {
         <p className="text-muted-foreground text-sm">
           Seus dados são usados apenas para retornarmos o contato.
         </p>
-        <button type="submit" disabled={pending} className={cn(ctaVariants({ size: "lg" }), "disabled:opacity-70")}>
+        <button type="submit" disabled={pending} className={cn(ctaVariants({ size: "lg" }), "shrink-0 disabled:opacity-70")}>
           {pending ? <Loader2 className="animate-spin" /> : <Send />}
           {pending ? "Enviando..." : "Enviar mensagem"}
         </button>

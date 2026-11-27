@@ -29,7 +29,7 @@ export default function ContatoPage() {
       <div className="mx-auto max-w-7xl sm:px-6">
         <Reveal className="max-w-3xl">
           <Tag>Contato</Tag>
-          <h1 className="mt-5 text-5xl leading-[0.95] font-extrabold uppercase sm:text-7xl">
+          <h1 className="mt-5 text-[2.75rem] leading-[0.95] font-extrabold uppercase sm:text-7xl">
             Vamos conversar?
           </h1>
           <p className="text-muted-foreground mt-5 text-lg leading-relaxed">
@@ -43,7 +43,7 @@ export default function ContatoPage() {
               {channels.map(({ icon: Icon, label, value, href, external }, i) => {
                 const content = (
                   <>
-                    <span className="bg-amarelo flex size-11 items-center justify-center rounded-full">
+                    <span className="bg-amarelo flex size-11 items-center justify-center rounded-full transition-transform duration-300 group-hover/ch:scale-110">
                       <Icon className="size-5" />
                     </span>
                     <span className="text-muted-foreground mt-4 block text-xs font-bold tracking-[0.15em] uppercase">
@@ -58,12 +58,14 @@ export default function ContatoPage() {
                       <a
                         href={href}
                         {...(external && { target: "_blank", rel: "noopener noreferrer" })}
-                        className="bg-card hover:ring-amarelo block h-full rounded-[1.75rem] p-5 ring-1 ring-grafite/5 transition-shadow hover:ring-2"
+                        className="group/ch bg-card hover:ring-amarelo block h-full rounded-[1.75rem] p-5 ring-1 ring-grafite/5 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl hover:shadow-grafite/10 hover:ring-2 motion-reduce:hover:translate-y-0"
                       >
                         {content}
                       </a>
                     ) : (
-                      <div className="bg-card h-full rounded-[1.75rem] p-5 ring-1 ring-grafite/5">{content}</div>
+                      <div className="group/ch bg-card h-full rounded-[1.75rem] p-5 ring-1 ring-grafite/5 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl hover:shadow-grafite/10 motion-reduce:hover:translate-y-0">
+                        {content}
+                      </div>
                     )}
                   </Reveal>
                 );
@@ -93,9 +95,9 @@ export default function ContatoPage() {
                 </p>
 
                 <div aria-hidden className="relative mx-auto mt-10 aspect-[5/4] w-full max-w-sm">
-                  <CircleImage src={images.fridges} alt="" className="absolute top-0 left-0 w-[56%]" sizes="14rem" />
-                  <CircleImage src={images.shelves} alt="" className="absolute top-[14%] right-0 w-[44%]" sizes="12rem" />
-                  <CircleImage src={images.wine} alt="" className="absolute bottom-0 left-[30%] w-[40%]" sizes="10rem" />
+                  <CircleImage src={images.foto2} alt="" className="absolute top-0 left-0 w-[56%]" sizes="14rem" />
+                  <CircleImage src={images.foto3} alt="" className="absolute top-[14%] right-0 w-[44%]" sizes="12rem" />
+                  <CircleImage src={images.foto4} alt="" className="absolute bottom-0 left-[30%] w-[40%]" sizes="10rem" />
                   <span className="bg-amarelo absolute right-[6%] bottom-[8%] size-8 rounded-full" />
                 </div>
 
