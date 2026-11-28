@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import Link from "next/link";
 import { FaInstagram, FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
 
@@ -25,7 +25,6 @@ export function Footer() {
 
       {/* Desktop: três colunas (marca | navegação | contato). Tablet: marca em cima, navegação e contato lado a lado */}
       <div className="relative mx-auto grid max-w-7xl gap-10 px-6 pt-14 pb-12 sm:grid-cols-2 sm:px-10 lg:grid-cols-3 lg:gap-8">
-        {/* Marca */}
         <div className="max-w-sm sm:col-span-2 lg:col-span-1">
           {/* Logo completo (imagem com slogan); maior para o slogan ficar legível */}
           <Logo tone="lightTagline" className="-ml-2 h-36" />
@@ -35,7 +34,6 @@ export function Footer() {
           </p>
         </div>
 
-        {/* Navegação */}
         <nav aria-label="Rodapé" className="lg:pl-16">
           <h2 className={heading}>Navegação</h2>
           <ul className="mt-5 space-y-3">
@@ -49,7 +47,6 @@ export function Footer() {
           </ul>
         </nav>
 
-        {/* Contato + redes sociais */}
         <div>
           <h2 className={heading}>Contato</h2>
           <ul className="text-creme/80 mt-5 space-y-3">
@@ -64,10 +61,6 @@ export function Footer() {
               <a href={`mailto:${contact.email}`} className="hover:text-amarelo break-all transition-colors">
                 {contact.email}
               </a>
-            </li>
-            <li className="flex gap-3">
-              <MapPin className="text-amarelo mt-1 size-4 shrink-0" />
-              <span>{contact.address}</span>
             </li>
           </ul>
 

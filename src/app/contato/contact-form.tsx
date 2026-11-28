@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
-import { useEffect, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 
@@ -13,7 +13,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { contactSchema, segments, type ContactInput } from "@/lib/schemas/contact";
 import { cn } from "@/lib/utils";
-import { useSiteStore } from "@/stores/site-store";
 
 import { submitContact } from "./actions";
 
@@ -31,8 +30,6 @@ function formatPhone(value: string) {
 export function ContactForm() {
   const [pending, startTransition] = useTransition();
   const [sent, setSent] = useState(false);
-  const preferredSegment = useSiteStore((s) => s.preferredSegment);
-  const setPreferredSegment = useSiteStore((s) => s.setPreferredSegment);
 
   const form = useForm<ContactInput>({
     resolver: zodResolver(contactSchema),
@@ -40,14 +37,6 @@ export function ContactForm() {
   });
   const { register, handleSubmit, control, setValue, reset, formState } = form;
   const { errors } = formState;
-
-  // Pré-seleciona o segmento quando o usuário veio de um CTA específico
-  useEffect(() => {
-    if (preferredSegment) {
-      setValue("segment", preferredSegment);
-      setPreferredSegment(null);
-    }
-  }, [preferredSegment, setValue, setPreferredSegment]);
 
   const onSubmit = (data: ContactInput) =>
     startTransition(async () => {

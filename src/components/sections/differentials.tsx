@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 
 import { Section, SectionHeading } from "./section-heading";
 
-// Trechos em <B> ficam em negrito (como no material de referência)
+// Trechos em negrito do texto de cada card
 function B({ children }: { children: React.ReactNode }) {
   return (
     <strong className="text-creme group-hover:text-grafite group-data-[tone=yellow]/diff:text-creme group-data-[tone=yellow]/diff:group-hover:text-grafite font-extrabold transition-colors duration-300">
@@ -129,7 +129,6 @@ export function Differentials({ tone = "dark" }: { tone?: "dark" | "yellow" }) {
           />
           <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {items.map(({ icon: Icon, text }, i) => (
-              // O Reveal cuida só da entrada; o hover fica no card interno (para a transição funcionar)
               <Reveal as="li" key={i} delay={i * 80} className="flex">
                 <div
                   className={cn(

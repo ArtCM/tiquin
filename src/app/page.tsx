@@ -75,7 +75,7 @@ export default function HomePage() {
         </Link>
       </PageHero>
 
-      {/* 2 — O que fazemos */}
+      {/* O que fazemos */}
       <Section>
         <div className="grid items-center gap-16 lg:grid-cols-2">
           <div>
@@ -103,12 +103,10 @@ export default function HomePage() {
                 preocupação com abastecimento, limpeza, manutenção e atendimento. Nossa equipe cuida
                 de tudo!
               </p>
-              {/* 2 tags por linha, todas com a mesma largura */}
               <ul className="mt-8 grid max-w-sm grid-cols-2 gap-2">
                 {segments.map(({ icon: Icon, label }) => (
                   <li
                     key={label}
-                    // Hover: inverte as cores (card amarelo, texto branco; bolinha branca com ícone preto)
                     className="group/seg bg-card hover:bg-amarelo flex cursor-default items-center gap-2 rounded-full py-1.5 pr-4 pl-1.5 text-sm font-semibold ring-1 ring-grafite/5 transition-colors duration-300 hover:text-white hover:ring-amarelo"
                   >
                     <span className="bg-amarelo flex size-7 items-center justify-center rounded-full transition-colors duration-300 group-hover/seg:bg-white">
@@ -143,7 +141,7 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* 3 — Por que ter um mercado Tiquin */}
+      {/* Por que ter um Tiquin */}
       <Section className="pt-0 sm:pt-0">
         <SectionHeading
           tag="Por que ter um Tiquin"
@@ -172,7 +170,6 @@ export default function HomePage() {
             </p>
           </Reveal>
           {reasons.map((reason, i) => (
-            // O Reveal cuida só da entrada; o hover fica no card interno (para a transição funcionar)
             <Reveal key={reason.title} delay={i * 90} className="flex">
               <div className="bg-card group hover:bg-grafite hover:text-creme flex flex-1 flex-col rounded-[2.5rem] p-8 ring-1 ring-grafite/5 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl hover:shadow-grafite/20 motion-reduce:hover:translate-y-0">
                 <span className="bg-amarelo font-heading flex size-12 items-center justify-center rounded-full text-lg font-extrabold transition-transform duration-300 group-hover:scale-110">
@@ -188,10 +185,10 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* 4 — Nossos diferenciais */}
+      {/* Nossos diferenciais */}
       <Differentials />
 
-      {/* 5 — Perguntas frequentes */}
+      {/* Perguntas frequentes */}
       <Faq />
 
       {/* menos espaço acima: o FAQ já tem bastante espaço embaixo */}

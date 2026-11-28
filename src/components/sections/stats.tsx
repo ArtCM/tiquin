@@ -13,7 +13,6 @@ export function Stats({ tone = "glass" }: { tone?: "glass" | "light" | "dark" })
           <dl
             className={cn(
               "flex flex-1 flex-col rounded-[1.75rem] p-5 sm:p-7",
-              // Hover simples: card sobe um pouco e a borda acende em amarelo
               "transition-all duration-300 ease-out hover:-translate-y-1.5 motion-reduce:hover:translate-y-0",
               tone === "glass" &&
                 "bg-white/10 ring-1 ring-white/15 backdrop-blur-md hover:bg-white/15 hover:shadow-xl hover:ring-amarelo/50 hover:shadow-black/30",

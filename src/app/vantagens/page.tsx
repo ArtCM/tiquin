@@ -15,7 +15,6 @@ import { FaWhatsapp } from "react-icons/fa";
 import { CheeseHoles } from "@/components/brand/cheese-holes";
 import { CircleImage } from "@/components/brand/circle-image";
 import { ctaVariants } from "@/components/layout/cta-styles";
-import { ProjectCtaLink } from "@/components/layout/project-cta-link";
 import { Reveal } from "@/components/motion/reveal";
 import { CtaBanner } from "@/components/sections/cta-banner";
 import { PageHero } from "@/components/sections/page-hero";
@@ -64,10 +63,10 @@ export default function VantagensPage() {
         image={images.foto7}
         imageAlt="Mini mercado Tiquin em condomínio"
       >
-        <ProjectCtaLink segment="condominio" className={ctaVariants({ size: "lg" })}>
+        <Link href="/contato" className={ctaVariants({ size: "lg" })}>
           Solicite seu projeto sem custo
           <ArrowUpRight className="transition-transform group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" />
-        </ProjectCtaLink>
+        </Link>
         <Link href="/como-funciona" className={ctaVariants({ variant: "glass", size: "lg" })}>
           Veja como funciona
         </Link>
@@ -84,9 +83,7 @@ export default function VantagensPage() {
           />
           <ul className="grid gap-3 sm:grid-cols-2">
             {advantages.map((item, i) => (
-              // O Reveal cuida só da entrada; o hover fica no card interno (para as transições não brigarem)
               <Reveal as="li" key={item} delay={i * 60} className="flex">
-                {/* Hover: fundo do card fica amarelo de uma vez; bolinha do ✓ fica branca */}
                 <div className="group/adv bg-card hover:bg-amarelo hover:ring-amarelo flex flex-1 items-start gap-4 rounded-[1.75rem] p-5 ring-1 ring-grafite/5 transition-colors duration-300">
                   <span className="bg-amarelo flex size-9 shrink-0 items-center justify-center rounded-full transition-colors duration-300 group-hover/adv:bg-white">
                     <Check className="size-4" strokeWidth={3} />
@@ -99,7 +96,7 @@ export default function VantagensPage() {
         </div>
       </Section>
 
-      {/* Dados */}
+      {/* Em números */}
       <Section className="pt-0 sm:pt-0">
         <div className="bg-grafite text-creme relative overflow-hidden rounded-[2.5rem] px-6 py-16 sm:px-12 sm:py-20">
           <CheeseHoles variant="corner" color="bg-amarelo/15" />
@@ -151,10 +148,8 @@ export default function VantagensPage() {
             />
             <ul className="mt-10 grid gap-3 sm:grid-cols-2">
               {security.map(({ icon: Icon, title, text }, i) => (
-                // Mesmo efeito dos cards de vantagens: fundo fica amarelo de uma vez
                 <Reveal as="li" key={title} delay={i * 80} className="flex">
                   <div className="group/sec bg-card hover:bg-amarelo hover:ring-amarelo flex-1 rounded-[1.75rem] p-5 ring-1 ring-grafite/5 transition-colors duration-300">
-                    {/* ícone e texto escurecem no hover para não sumirem no amarelo */}
                     <Icon className="text-amarelo-dark group-hover/sec:text-grafite size-6 transition-colors duration-300" />
                     <h3 className="mt-3 font-extrabold">{title}</h3>
                     <p className="text-muted-foreground group-hover/sec:text-grafite/80 mt-1 text-sm leading-relaxed transition-colors duration-300">

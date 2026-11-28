@@ -9,7 +9,6 @@ export const siteConfig = {
     whatsapp: "5531990182777", // somente dígitos, com DDI
     phoneDisplay: "+55 (31) 99018-2777",
     email: "contato@tiquinmarket.com",
-    address: "Rua Exemplo, 123 — São Paulo, SP", // TODO
   },
   social: {
     instagram: "https://www.instagram.com/tiquinmarket/",
@@ -40,7 +39,6 @@ type Stat = {
   text?: string;
 };
 
-// TODO: números provisórios — ajustar com os dados reais da operação
 export const stats: Stat[] = [
   { value: 200, prefix: "+", suffix: "", label: "marcas parceiras" },
   { value: 24, prefix: "", suffix: "h", label: "todos os dias" },
@@ -48,11 +46,8 @@ export const stats: Stat[] = [
   { value: 0, prefix: "", suffix: "", label: "custo para o contratante", text: "ZERO" },
 ];
 
-// Fotos provisórias (Unsplash). Trocar por fotos reais em /public/images.
-const unsplash = (id: string) => `https://images.unsplash.com/photo-${id}`;
-
 export const images = {
-  // Fotos reais das lojas (em /public)
+  // Fotos das lojas (em /public)
   foto1: "/1.jpg",
   foto2: "/2.jpg",
   foto3: "/3.jpg",
@@ -66,18 +61,4 @@ export const images = {
   foto11: "/11.jpg",
   // TODO: trocar pela foto da seção "Pensado para quem usa" (Como funciona)
   comodidade: "/10.jpg",
-
-  aisle: unsplash("1604719312566-8912e9227c6a"),
-  aisleBright: unsplash("1578916171728-46686eac8d58"),
-  shelves: unsplash("1534723452862-4c874018d66d"),
-  fridges: unsplash("1601599561213-832382fd07ba"),
-  wine: unsplash("1506377247377-2a5b3b417ebb"),
-  fruits: unsplash("1583258292688-d0213dc5a3a8"),
-  produce: unsplash("1550989460-0adf9ea622e2"),
-  vegetables: unsplash("1542838132-92c53300491e"),
-  building: unsplash("1574362848149-11496d93a7c7"),
-  livingRoom: unsplash("1560448204-e02f11c3d0e2"),
-  payment: unsplash("1556740758-90de374c12ad"),
-  checkout: unsplash("1556742049-0cfed4f6a45d"),
-  team: unsplash("1600880292203-757bb62b4baf"),
 } as const;

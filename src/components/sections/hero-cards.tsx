@@ -26,7 +26,6 @@ export function HeroCards({
       </p>
       <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
         {items.map(({ icon: Icon, title, text }, i) => (
-          // O Reveal cuida só da entrada; o hover fica no card interno
           <Reveal as="li" key={title} delay={i * 100} className="relative flex">
             {/* seta ligando um passo ao outro (só no desktop) */}
             {steps && i > 0 && (
@@ -45,7 +44,6 @@ export function HeroCards({
                 <span className="block font-bold">{title}</span>
                 <span className="text-creme/70 block text-sm leading-snug">{text}</span>
               </span>
-              {/* número do passo; fica amarelo no hover */}
               {steps && (
                 <span className="font-heading text-creme/25 group-hover/hc:text-amarelo absolute top-3 right-4 text-lg font-extrabold transition-colors duration-300 sm:top-4 sm:right-5">
                   {String(i + 1).padStart(2, "0")}

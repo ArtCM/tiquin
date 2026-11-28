@@ -5,6 +5,8 @@ export const segments = [
   { value: "empresa", label: "Empresa" },
   { value: "hotel", label: "Hotel" },
   { value: "academia", label: "Academia" },
+  { value: "hospital", label: "Hospital" },
+  { value: "escola", label: "Escola / Faculdade" },
   { value: "outro", label: "Outro" },
 ] as const;
 

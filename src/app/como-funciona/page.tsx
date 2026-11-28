@@ -57,7 +57,7 @@ export default function ComoFuncionaPage() {
         </a>
       </PageHero>
 
-      {/* 1 — Pensado para quem usa */}
+      {/* Pensado para quem usa */}
       <Section>
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <SectionHeading
@@ -82,7 +82,7 @@ export default function ComoFuncionaPage() {
         </div>
       </Section>
 
-      {/* 2 — Nosso processo */}
+      {/* Nosso processo */}
       <Section className="pt-0 sm:pt-0">
         <SectionHeading
           align="center"
@@ -93,7 +93,7 @@ export default function ComoFuncionaPage() {
         <LogisticsTimeline />
       </Section>
 
-      {/* 3 — Nossos diferenciais (versão amarela, para não repetir a home) */}
+      {/* Nossos diferenciais (versão amarela, para não repetir a home) */}
       <Differentials tone="yellow" />
 
       <CtaBanner

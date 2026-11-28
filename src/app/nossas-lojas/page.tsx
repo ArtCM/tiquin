@@ -123,7 +123,7 @@ export default function NossasLojasPage() {
         </a>
       </PageHero>
 
-      {/* Mídia */}
+      {/* Galeria */}
       <Section>
         <SectionHeading
           tag="Galeria"
@@ -163,9 +163,7 @@ export default function NossasLojasPage() {
             />
             <ul className="mt-10 space-y-3">
               {restock.map(({ icon: Icon, title, text }, i) => (
-                // O Reveal cuida só da entrada; o hover fica na pílula interna
                 <Reveal as="li" key={title} delay={i * 100} className="flex">
-                  {/* Hover: fundo do card fica amarelo de uma vez + leve deslize para a direita */}
                   <div className="group/rs bg-creme hover:bg-amarelo flex flex-1 items-center gap-4 rounded-[1.75rem] p-2 pr-5 sm:rounded-full sm:pr-6 transition-all duration-300 ease-out hover:translate-x-1.5 motion-reduce:hover:translate-x-0">
                     <span className="bg-grafite text-amarelo flex size-14 shrink-0 items-center justify-center rounded-full transition-transform duration-300 group-hover/rs:scale-105">
                       <Icon className="size-6" />
@@ -204,7 +202,6 @@ export default function NossasLojasPage() {
         />
         <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {quality.map(({ icon: Icon, title, text }, i) => (
-            // O Reveal cuida só da entrada; o hover fica no card interno (para a transição funcionar)
             <Reveal as="li" key={title} delay={i * 80} className="flex">
               <div className="bg-card hover:bg-grafite hover:text-creme group flex-1 rounded-[2rem] p-7 ring-1 ring-grafite/5 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl hover:shadow-grafite/20 motion-reduce:hover:translate-y-0">
                 <span className="bg-amarelo flex size-14 items-center justify-center rounded-full transition-transform duration-300 group-hover:scale-110">
@@ -250,7 +247,6 @@ export default function NossasLojasPage() {
             {/* Conversa ilustrativa */}
             <div aria-hidden className="bg-creme mx-auto w-full max-w-sm rounded-[2rem] p-5 shadow-2xl shadow-grafite/20">
               <div className="flex items-center gap-3 border-b border-grafite/10 pb-4">
-                {/* foto de perfil da Tiquin, circular como no WhatsApp */}
                 <Image
                   src="/foto-de-perfil.png"
                   alt=""
