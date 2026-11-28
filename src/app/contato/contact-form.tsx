@@ -113,7 +113,7 @@ export function ContactForm() {
           type="tel"
           inputMode="tel"
           autoComplete="tel"
-          placeholder="(11) 99999-9999"
+          placeholder="(31) 99999-9999"
           aria-invalid={!!errors.phone}
           className={fieldClass}
           {...register("phone", {

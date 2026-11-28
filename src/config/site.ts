@@ -6,14 +6,14 @@ export const siteConfig = {
     "Mini mercados autônomos para condomínios, empresas, hotéis e academias. Projeto sem custo, funcionamento 24h e reposição frequente.",
   url: "https://tiquinmarket.com.br", // TODO: confirmar domínio
   contact: {
-    whatsapp: "5511999999999", // TODO: número real (somente dígitos, com DDI)
-    phoneDisplay: "(11) 99999-9999", // TODO
-    email: "contato@tiquinmarket.com.br", // TODO
+    whatsapp: "5531990182777", // somente dígitos, com DDI
+    phoneDisplay: "+55 (31) 99018-2777",
+    email: "contato@tiquinmarket.com",
     address: "Rua Exemplo, 123 — São Paulo, SP", // TODO
   },
   social: {
-    instagram: "https://instagram.com/tiquinmarket", // TODO
-    linkedin: "https://linkedin.com/company/tiquinmarket", // TODO
+    instagram: "https://www.instagram.com/tiquinmarket/",
+    linkedin: "https://www.linkedin.com/company/tiquin-market/",
   },
 } as const;
 
@@ -42,10 +42,10 @@ type Stat = {
 
 // TODO: números provisórios — ajustar com os dados reais da operação
 export const stats: Stat[] = [
-  { value: 50, prefix: "+", suffix: "", label: "lojas instaladas" },
-  { value: 24, prefix: "", suffix: "h", label: "aberto todos os dias" },
-  { value: 600, prefix: "+", suffix: "", label: "produtos no mix" },
-  { value: 0, prefix: "", suffix: "", label: "custo para o condomínio", text: "ZERO" },
+  { value: 200, prefix: "+", suffix: "", label: "marcas parceiras" },
+  { value: 24, prefix: "", suffix: "h", label: "todos os dias" },
+  { value: 600, prefix: "+", suffix: "", label: "produtos no catálogo" },
+  { value: 0, prefix: "", suffix: "", label: "custo para o contratante", text: "ZERO" },
 ];
 
 // Fotos provisórias (Unsplash). Trocar por fotos reais em /public/images.
@@ -64,6 +64,8 @@ export const images = {
   foto9: "/9.jpg",
   foto10: "/10.jpg",
   foto11: "/11.jpg",
+  // TODO: trocar pela foto da seção "Pensado para quem usa" (Como funciona)
+  comodidade: "/10.jpg",
 
   aisle: unsplash("1604719312566-8912e9227c6a"),
   aisleBright: unsplash("1578916171728-46686eac8d58"),

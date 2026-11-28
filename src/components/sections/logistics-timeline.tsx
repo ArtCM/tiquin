@@ -7,20 +7,20 @@ import { cn } from "@/lib/utils";
 
 const steps = [
   {
-    title: "Visita técnica e projeto",
-    text: "Avaliamos o espaço, entendemos o perfil dos moradores e entregamos um projeto personalizado sem custo.",
+    title: "Visita técnica, contrato e projeto",
+    text: "Avaliamos o espaço, entendemos o perfil do público e entregamos um projeto personalizado.",
   },
   {
     title: "Instalação completa",
-    text: "Montamos mobiliário, geladeiras, câmeras e totem de autoatendimento. O condomínio não se preocupa com nada.",
+    text: "Com o projeto aprovado, seguimos para a instalação da loja, com mobiliário, geladeiras, câmeras, totem de autoatendimento e mais. Quem contrata não se preocupa com nada e nós entregamos uma estrutura completa.",
   },
   {
     title: "Abastecimento inicial",
-    text: "A loja é inaugurada com um mix pensado para o condomínio: mercearia, bebidas, congelados, higiene e mais.",
+    text: "A loja é inaugurada com um mix personalizado, pensado para o público: mercearia, bebidas, congelados, snacks, higiene e muito mais.",
   },
   {
-    title: "Monitoramento em tempo real",
-    text: "Acompanhamos vendas e estoque pelo sistema, identificando o que sai mais e o que precisa entrar.",
+    title: "Monitoramento constante",
+    text: "Acompanhamos o movimento da loja, as vendas e o estoque pelo nosso sistema. Garantimos a segurança e sabemos a hora certa de repor.",
   },
   {
     title: "Reposição frequente",
@@ -28,7 +28,11 @@ const steps = [
   },
   {
     title: "Manutenção e suporte",
-    text: "Limpeza, manutenção dos equipamentos e atendimento direto aos moradores pelo WhatsApp.",
+    text: "Limpeza, manutenção dos equipamentos e atendimento direto através do nosso WhatsApp para quem frequenta a loja e quer falar com a nossa equipe.",
+  },
+  {
+    title: "Pesquisa de satisfação",
+    text: "Um tempo após a inauguração e ao longo de toda a parceria, enviamos pesquisas de satisfação para ouvir direto de quem usa a loja como podemos entregar ainda mais.",
   },
 ];
 

@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Building2, Dumbbell, Hotel, Store } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Building2, Dumbbell, Hospital, Hotel, School, Store } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -18,24 +18,26 @@ const segments = [
   { icon: Store, label: "Empresas" },
   { icon: Hotel, label: "Hotéis" },
   { icon: Dumbbell, label: "Academias" },
+  { icon: Hospital, label: "Hospitais" },
+  { icon: School, label: "Escolas" },
 ];
 
 const reasons = [
   {
     title: "Comodidade 24h",
-    text: "Aquele item que faltou no jantar está a poucos passos, a qualquer hora do dia ou da noite.",
+    text: "Aquele item que está faltando ou que você quer, a qualquer hora do dia ou da noite.",
   },
   {
-    title: "Valoriza o condomínio",
-    text: "Uma conveniência moderna que se torna diferencial na hora de comprar ou alugar um imóvel.",
+    title: "Valoriza o espaço",
+    text: "Um minimercado que valoriza o espaço, se tornando um diferencial na hora de comprar ou alugar um imóvel, de escolher o hotel, a academia, a faculdade e até mesmo o hospital.",
   },
   {
     title: "Mais tempo e segurança",
-    text: "Menos deslocamentos, menos trânsito e menos exposição na rua — especialmente à noite.",
+    text: "Menos deslocamento, menos trânsito, menos filas e menos tempo na rua. Mais tempo e segurança para quem usa.",
   },
   {
-    title: "Zero investimento",
-    text: "O condomínio não paga nada: estrutura, produtos e operação ficam com a Tiquin.",
+    title: "Zero investimento e preocupação",
+    text: "Quem cede o espaço não paga nada. Estrutura, produtos e operação ficam por nossa conta.",
   },
 ];
 
@@ -46,10 +48,20 @@ export default function HomePage() {
         tag="Mini mercado autônomo 24h"
         title={
           <>
-            O mercado que <span className="text-amarelo">mora</span> no seu condomínio
+            O minimercado que <span className="text-amarelo">facilita</span> sua rotina.
+            <span className="mt-3 block text-[0.45em] leading-tight">Do essencial ao surpreendente.</span>
           </>
         }
-        description="Instalamos e operamos um mini mercado completo dentro do seu condomínio, sem nenhum custo. Comodidade, conforto e bem-estar a poucos passos de casa."
+        description={
+          <>
+            O leite que acabou, o pão francês fresquinho pela manhã, o chocolate diferente para
+            sobremesa, o energético para dar energia. Tem um tiquin de tudo a poucos passos.
+            <span className="text-creme mt-3 block font-semibold">
+              Mais comodidade para quem compra e zero custo e preocupação com a operação, para quem
+              contrata.
+            </span>
+          </>
+        }
         image={images.foto1}
         imageAlt="Mini mercado Tiquin instalado em condomínio"
         footer={<Stats />}
@@ -69,19 +81,27 @@ export default function HomePage() {
           <div>
             <SectionHeading
               tag="O que fazemos"
-              title="Mini mercados sob medida, prontos para usar"
+              title={
+                <>
+                  Metro quadrado parado não ajuda ninguém. Um{" "}
+                  <span className="bg-amarelo rounded-full px-3">Tiquin</span> sim.
+                </>
+              }
               description={
                 <>
-                  Fazemos um <strong className="text-grafite">projeto personalizado</strong> para o
-                  seu espaço, instalamos geladeiras, gôndolas e totem de autoatendimento, e cuidamos
-                  de toda a operação: abastecimento, limpeza, manutenção e atendimento.
+                  Somos um <strong className="text-grafite">minimercado autônomo que não fecha</strong>,
+                  seja para condomínios, empresas, hotéis, academias ou instituições de ensino. Levando
+                  um <strong className="text-grafite">mix de produtos personalizado</strong> para perto
+                  de quem vive, trabalha, estuda, se hospeda ou utiliza esses locais.
                 </>
               }
             />
             <Reveal delay={150}>
               <p className="text-muted-foreground mt-5 text-lg leading-relaxed">
-                Cada condomínio tem suas preferências — e o mix de produtos se adapta a elas para
-                entregar uma <strong className="text-grafite">experiência diferenciada</strong>.
+                Promovemos comodidade, conforto e praticidade para uma rotina mais simples. Tudo isso
+                com <strong className="text-grafite">custo zero para quem contrata</strong>, e nenhuma
+                preocupação com abastecimento, limpeza, manutenção e atendimento. Nossa equipe cuida
+                de tudo!
               </p>
               {/* 2 tags por linha, todas com a mesma largura */}
               <ul className="mt-8 grid max-w-sm grid-cols-2 gap-2">
@@ -129,10 +149,12 @@ export default function HomePage() {
           tag="Por que ter um Tiquin"
           title={
             <>
-              Por que ter um mercado <span className="bg-amarelo rounded-full px-3">Tiquin</span>
+              Mais conforto para quem usa.
+              <br />
+              Mais valor para o espaço.
             </>
           }
-          description="Mais do que um mercado: um serviço que melhora o dia a dia de quem mora e valoriza o patrimônio de todos."
+          description="Seja no meio do expediente, no intervalo de um plantão ou na deprê de domingo à noite, o que você precisa fica a poucos passos. Simples assim, todos os dias, 24h por dia."
         />
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:grid-rows-2">
           <Reveal className="relative min-h-80 overflow-hidden rounded-[2.5rem] sm:col-span-2 lg:col-span-1 lg:row-span-2">
@@ -175,21 +197,21 @@ export default function HomePage() {
       {/* menos espaço acima: o FAQ já tem bastante espaço embaixo */}
       <CtaBanner
         className="pt-4 sm:pt-6"
-        title="Solicite o seu projeto sem custo"
-        description="Conte um pouco sobre o seu condomínio e nossa equipe prepara um projeto personalizado, sem compromisso."
+        title="Tenha um tiquin de tudo. Pertinho de você."
+        description="Converse com a nossa equipe. É rápido, sem compromisso e sem custo. Do primeiro contato até a loja aberta, a gente cuida de tudo."
       >
-        <Link href="/contato" className={ctaVariants({ variant: "dark", size: "lg" })}>
-          Solicitar projeto
-          <ArrowRight className="transition-transform group-hover/cta:translate-x-1" />
-        </Link>
         <a
           href={whatsappLink()}
           target="_blank"
           rel="noopener noreferrer"
-          className={ctaVariants({ variant: "outline", size: "lg" })}
+          className={ctaVariants({ variant: "dark", size: "lg" })}
         >
           Falar no WhatsApp
+          <ArrowRight className="transition-transform group-hover/cta:translate-x-1" />
         </a>
+        <Link href="/como-funciona" className={ctaVariants({ variant: "outline", size: "lg" })}>
+          Como funciona
+        </Link>
       </CtaBanner>
     </>
   );

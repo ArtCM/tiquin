@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import type { Metadata } from "next";
 import { FaWhatsapp } from "react-icons/fa";
 
@@ -21,7 +21,6 @@ export default function ContatoPage() {
   const channels = [
     { icon: Phone, label: "Celular / WhatsApp", value: contact.phoneDisplay, href: whatsappLink(), external: true },
     { icon: Mail, label: "E-mail", value: contact.email, href: `mailto:${contact.email}` },
-    { icon: MapPin, label: "Endereço", value: contact.address },
   ];
 
   return (
@@ -53,7 +52,7 @@ export default function ContatoPage() {
                   </>
                 );
                 return (
-                  <Reveal as="li" key={label} delay={i * 80} className="last:sm:col-span-2">
+                  <Reveal as="li" key={label} delay={i * 80}>
                     {href ? (
                       <a
                         href={href}
@@ -85,13 +84,16 @@ export default function ContatoPage() {
               <CheeseHoles variant="corner" color="bg-amarelo/15" />
               <div className="relative">
                 <h2 className="text-4xl leading-[0.95] font-extrabold uppercase sm:text-5xl">
-                  Solicite o seu projeto <span className="text-amarelo">sem custo</span>
+                  Tenha um tiquin de tudo. <span className="text-amarelo">Pertinho de você.</span>
                 </h2>
                 <p className="text-creme/75 mt-6 leading-relaxed">
-                  Fazemos um <strong className="text-creme">projeto personalizado</strong> para o seu
-                  condomínio <strong className="text-creme">sem nenhum custo</strong>. Assim você entende
-                  como seria a estrutura e os diferenciais que vão levar{" "}
-                  <strong className="text-creme">comodidade, conforto e bem-estar</strong> para os moradores.
+                  Você a uma mensagem de ter{" "}
+                  <strong className="text-creme">comodidade, conforto e conveniência de verdade</strong>{" "}
+                  para o seu espaço.
+                </p>
+                <p className="text-creme/75 mt-4 leading-relaxed">
+                  Quer contar com uma loja Tiquin? Mande uma mensagem para que a nossa equipe crie um{" "}
+                  <strong className="text-creme">projeto personalizado, sem custo e sem compromisso</strong>.
                 </p>
 
                 <div aria-hidden className="relative mx-auto mt-10 aspect-[5/4] w-full max-w-sm">
@@ -102,7 +104,7 @@ export default function ContatoPage() {
                 </div>
 
                 <a
-                  href={whatsappLink("Olá! Gostaria de solicitar um projeto sem custo para o meu condomínio.")}
+                  href={whatsappLink("Olá! Gostaria de solicitar um projeto sem custo para o meu espaço.")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-10 flex h-14 items-center justify-center gap-2 rounded-full bg-[#25d366] font-bold text-white transition-colors hover:bg-[#1ebe5b]"

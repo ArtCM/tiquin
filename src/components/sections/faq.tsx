@@ -13,28 +13,24 @@ import { images, whatsappLink } from "@/config/site";
 
 const faqs = [
   {
-    q: "Quanto custa para o condomínio ter um Tiquin Market?",
-    a: "Nada. O projeto, os equipamentos, a montagem, os produtos e a operação são por conta da Tiquin. O condomínio só disponibiliza o espaço e um ponto de energia.",
+    q: "Quanto custa para ter um Tiquin Market?",
+    a: "Nada. O projeto, os equipamentos, a montagem, os produtos e a operação são por conta da Tiquin. Quem contrata só disponibiliza o espaço e um ponto de energia.",
   },
   {
     q: "Qual o espaço mínimo necessário?",
     a: "Adaptamos o projeto ao espaço disponível. Em geral, a partir de 6 m² já é possível montar uma loja completa com geladeiras, gôndolas e totem de autoatendimento.",
   },
   {
-    q: "Como os moradores pagam pelas compras?",
-    a: "No totem de autoatendimento: o morador escaneia os produtos e paga com cartão de crédito, débito ou Pix. Todo o processo leva poucos segundos.",
-  },
-  {
-    q: "E se houver perdas ou furtos?",
-    a: "A responsabilidade é nossa. A loja conta com câmeras e controle de acesso, e eventuais perdas não geram nenhum custo para o condomínio.",
+    q: "E em caso de perdas e furtos, o que é feito?",
+    a: "A responsabilidade é nossa. A loja conta com câmeras e controle de acesso, e eventuais perdas não geram nenhum custo para quem contrata.",
   },
   {
     q: "Com que frequência os produtos são repostos?",
     a: "Monitoramos o estoque em tempo real. A reposição acontece de forma programada, várias vezes por semana, conforme o consumo de cada loja.",
   },
   {
-    q: "Os moradores podem pedir produtos específicos?",
-    a: "Sim! Temos um canal direto pelo WhatsApp para sugestões. O mix é ajustado continuamente de acordo com as preferências do condomínio.",
+    q: "Quem utiliza a loja pode pedir produtos específicos?",
+    a: "Sim! Temos um canal direto pelo WhatsApp para sugestões. O mix é ajustado continuamente de acordo com as preferências de cada local.",
   },
 ];
 
@@ -48,7 +44,7 @@ export function Faq() {
             Ficou com alguma dúvida?
           </h2>
           <p className="text-muted-foreground mt-5 text-lg leading-relaxed">
-            Separamos as perguntas mais comuns de síndicos e administradoras. Não encontrou a sua?
+            Separamos as perguntas mais comuns de síndicos, administradoras e gerentes. Não encontrou a sua?
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a

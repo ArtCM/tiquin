@@ -4,7 +4,6 @@ import {
   CalendarCheck,
   Refrigerator,
   ScanLine,
-  Thermometer,
   Truck,
 } from "lucide-react";
 import type { Metadata } from "next";
@@ -12,10 +11,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { FaWhatsapp } from "react-icons/fa";
 
+import { CheeseHoles } from "@/components/brand/cheese-holes";
 import { CircleImage } from "@/components/brand/circle-image";
 import { ctaVariants } from "@/components/layout/cta-styles";
 import { Reveal } from "@/components/motion/reveal";
-import { CtaBanner } from "@/components/sections/cta-banner";
 import { PageHero } from "@/components/sections/page-hero";
 import { Section, SectionHeading } from "@/components/sections/section-heading";
 import { images, whatsappLink } from "@/config/site";
@@ -59,26 +58,33 @@ const gallery: { src: string; alt: string; className: string; imageClassName?: s
 ];
 
 const restock = [
-  { icon: CalendarCheck, title: "Rotas programadas", text: "Visitas várias vezes por semana, de acordo com o giro de cada loja." },
-  { icon: ScanLine, title: "Estoque em tempo real", text: "O sistema avisa o que está acabando antes que falte." },
-  { icon: Truck, title: "Validade sob controle", text: "Itens próximos do vencimento são retirados na reposição." },
+  {
+    icon: CalendarCheck,
+    title: "Reposições estratégicas",
+    text: "Visitas programadas de acordo com o giro individual de cada loja, quantas vezes forem necessárias. Comodidade e abastecimento de verdade.",
+  },
+  {
+    icon: ScanLine,
+    title: "Estoque em tempo real",
+    text: "Não precisamos ir até a loja para saber o que repor. O sistema avisa o que está acabando em cada loja antes que falte. Você não fica na mão.",
+  },
+  {
+    icon: Truck,
+    title: "Validade sob controle",
+    text: "Nossa equipe faz auditoria da validade dos produtos. Itens próximos do vencimento e vencidos são retirados na reposição.",
+  },
 ];
 
 const quality = [
   {
     icon: Refrigerator,
-    title: "Equipamentos de linha profissional",
-    text: "Geladeiras e freezers de portas de vidro, com iluminação LED e baixo consumo de energia.",
-  },
-  {
-    icon: Thermometer,
-    title: "Temperatura monitorada",
-    text: "Sensores acompanham a refrigeração 24h para garantir a qualidade de cada produto.",
+    title: "Equipamentos de linhas profissionais",
+    text: "Geladeiras, freezers, gôndolas e qualquer outro equipamento é pensado para entregar o melhor. Marcas confiáveis e tecnologia que atende.",
   },
   {
     icon: ScanLine,
-    title: "Autoatendimento moderno",
-    text: "Totem intuitivo, rápido e seguro, com pagamento por cartão e Pix.",
+    title: "Autoatendimento moderno e prático",
+    text: "Totem intuitivo, rápido e seguro. Com pagamento por cartões, tickets e Pix.",
   },
   {
     icon: Award,
@@ -121,8 +127,8 @@ export default function NossasLojasPage() {
       <Section>
         <SectionHeading
           tag="Galeria"
-          title="Um pouco das nossas lojas"
-          description="Cada projeto é único, mas todos têm o mesmo cuidado com os detalhes."
+          title="Um pouco de nossas lojas"
+          description="Cada projeto é único! Formatos diferentes, o mesmo jeito de cuidar. Seja em um condomínio, um hospital, empresa, academia ou qualquer outro lugar, cada loja é pensada para o seu espaço, mas todas com o padrão Tiquin: mix personalizado, prateleira sempre cheia, boa estrutura, com tudo limpo e organizado."
         />
         <div className="mt-14 grid auto-rows-[14rem] grid-cols-2 gap-3 sm:auto-rows-[16rem] lg:grid-cols-4">
           {gallery.map((item, i) => (
@@ -153,14 +159,14 @@ export default function NossasLojasPage() {
             <SectionHeading
               tag="Reposição frequente"
               title="Prateleira cheia, sempre"
-              description="Nossa equipe acompanha cada loja de perto para que o morador encontre o que procura — na hora que precisar."
+              description="Do sistema que avisa o que está acabando à equipe que abastece, tudo funciona para nada faltar. Reposição certa e prateleira cheia para quem vai a uma loja Tiquin sempre encontrar o que quer."
             />
             <ul className="mt-10 space-y-3">
               {restock.map(({ icon: Icon, title, text }, i) => (
                 // O Reveal cuida só da entrada; o hover fica na pílula interna
                 <Reveal as="li" key={title} delay={i * 100} className="flex">
-                  {/* Hover: preenchimento amarelo da esquerda para a direita + leve deslize para a direita */}
-                  <div className="group/rs bg-creme relative isolate flex flex-1 items-center gap-4 overflow-hidden rounded-[1.75rem] p-2 pr-5 sm:rounded-full sm:pr-6 transition-transform duration-300 ease-out before:absolute before:inset-0 before:-z-10 before:origin-left before:scale-x-0 before:bg-amarelo before:transition-transform before:duration-500 before:ease-out hover:translate-x-1.5 hover:before:scale-x-100 motion-reduce:hover:translate-x-0">
+                  {/* Hover: fundo do card fica amarelo de uma vez + leve deslize para a direita */}
+                  <div className="group/rs bg-creme hover:bg-amarelo flex flex-1 items-center gap-4 rounded-[1.75rem] p-2 pr-5 sm:rounded-full sm:pr-6 transition-all duration-300 ease-out hover:translate-x-1.5 motion-reduce:hover:translate-x-0">
                     <span className="bg-grafite text-amarelo flex size-14 shrink-0 items-center justify-center rounded-full transition-transform duration-300 group-hover/rs:scale-105">
                       <Icon className="size-6" />
                     </span>
@@ -194,9 +200,9 @@ export default function NossasLojasPage() {
           align="center"
           tag="Qualidade"
           title="Equipamentos e fornecedores de primeira"
-          description="Investimos no que faz diferença na experiência de compra e na conservação dos produtos."
+          description="Investimos no que faz diferença na hora da compra e na conservação dos produtos. Não negociamos qualidade e sabemos que quem vai às nossas lojas espera isso de um minimercado."
         />
-        <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {quality.map(({ icon: Icon, title, text }, i) => (
             // O Reveal cuida só da entrada; o hover fica no card interno (para a transição funcionar)
             <Reveal as="li" key={title} delay={i * 80} className="flex">
@@ -214,24 +220,64 @@ export default function NossasLojasPage() {
         </ul>
       </Section>
 
-      {/* menos espaço acima: a seção Qualidade já tem bastante espaço embaixo */}
-      <CtaBanner
-        className="pt-4 sm:pt-6"
-        title="Seu condomínio pode ser o próximo"
-        description="Solicite um projeto personalizado sem custo e veja como ficaria a sua loja Tiquin."
-      >
-        <Link href="/contato" className={ctaVariants({ variant: "dark", size: "lg" })}>
-          Solicitar projeto
-        </Link>
-        <a
-          href={whatsappLink()}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={ctaVariants({ variant: "outline", size: "lg" })}
-        >
-          Falar no WhatsApp
-        </a>
-      </CtaBanner>
+      {/* CTA — canal direto para pedir produtos */}
+      <Section className="pt-4 sm:pt-6">
+        <Reveal className="bg-amarelo relative overflow-hidden rounded-[2.5rem] px-6 py-14 sm:px-14 sm:py-20">
+          <CheeseHoles color="bg-amarelo-dark/50" />
+          <div className="relative grid items-center gap-12 lg:grid-cols-2">
+            <div>
+              <h2 className="text-4xl leading-[1] font-extrabold uppercase sm:text-5xl lg:text-6xl">
+                Sentiu falta
+                <br />
+                de algum produto?
+              </h2>
+              <p className="text-grafite/80 mt-5 text-lg leading-relaxed">
+                Os moradores, funcionários e consumidores em geral das lojas têm um canal direto de
+                comunicação com a equipe Tiquin para dar sugestões de produtos e tirar dúvidas. O mix
+                evolui junto da preferência de quem consome.
+              </p>
+              <a
+                href={whatsappLink("Olá! Gostaria de sugerir um produto para a loja Tiquin.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${ctaVariants({ variant: "dark", size: "lg" })} mt-8`}
+              >
+                <FaWhatsapp />
+                Converse com a nossa equipe
+              </a>
+            </div>
+
+            {/* Conversa ilustrativa */}
+            <div aria-hidden className="bg-creme mx-auto w-full max-w-sm rounded-[2rem] p-5 shadow-2xl shadow-grafite/20">
+              <div className="flex items-center gap-3 border-b border-grafite/10 pb-4">
+                {/* foto de perfil da Tiquin, circular como no WhatsApp */}
+                <Image
+                  src="/foto-de-perfil.png"
+                  alt=""
+                  width={40}
+                  height={40}
+                  className="size-10 rounded-full object-cover"
+                />
+                <span>
+                  <span className="block font-bold">Tiquin Market</span>
+                  <span className="text-muted-foreground block text-xs">online</span>
+                </span>
+              </div>
+              <div className="mt-4 flex flex-col gap-2 text-sm">
+                <p className="bg-grafite text-creme max-w-[80%] self-end rounded-2xl rounded-br-md px-4 py-2.5">
+                  Oi! Vocês podem trazer leite sem lactose? 🥛
+                </p>
+                <p className="bg-card max-w-[80%] rounded-2xl rounded-bl-md px-4 py-2.5 ring-1 ring-grafite/5">
+                  Claro! Já incluímos na próxima reposição 😉
+                </p>
+                <p className="bg-grafite text-creme max-w-[80%] self-end rounded-2xl rounded-br-md px-4 py-2.5">
+                  Perfeito, obrigado!
+                </p>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </Section>
     </>
   );
 }
